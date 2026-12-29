@@ -1,34 +1,17 @@
-export default ({ app }, inject) => {
-  const createAudio = id => {
-    if (process.browser) {
-      const audioElement = document.getElementById(id)
-
-      return audioElement
-    }
-
-    return undefined
+const play = (id) => {
+  if (import.meta.client) {
+    document.getElementById(id)?.play()
   }
-
-  const roundStart = createAudio('round-start')
-
-  const complete = createAudio('complete')
-
-  const playRoundStart = () => {
-    if (process.browser) {
-      roundStart.play()
-    }
-  }
-
-  const playComplete = () => {
-    if (process.browser) {
-      complete.play()
-    }
-  }
-
-  const plugin = {
-    playRoundStart,
-    playComplete
-  }
-
-  inject('sounds', plugin)
 }
+
+export default defineNuxtPlugin({
+  name: 'sounds',
+  setup: () => ({
+    provide: {
+      sounds: {
+        playRoundStart: () => play('round-start'),
+        playComplete: () => play('complete'),
+      },
+    },
+  }),
+})

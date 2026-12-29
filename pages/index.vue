@@ -112,23 +112,6 @@
   </div>
 </template>
 
-<script>
-import exercisesAsyncData from '~/plugins/utils/exercisesAsyncData'
-
-export default {
-  async asyncData({ app, store, payload }) {
-    const { exercises, workouts } = await exercisesAsyncData(
-      app,
-      store,
-      payload
-    )
-
-    store.commit('workout/setAllExercises', exercises)
-    store.commit('workouts/setWorkouts', workouts)
-  }
-}
-</script>
-
 <style lang="scss" scoped>
 .hero {
   background: rgb(40, 49, 73);

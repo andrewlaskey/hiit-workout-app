@@ -12,7 +12,7 @@
 </template>
 
 <script>
-import Icon from '~/components/Icon'
+import Icon from '~/components/Icon.vue'
 
 export default {
   components: {
@@ -58,7 +58,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import './../assets/styles/variables';
+@import '~/assets/styles/variables';
 
 .exercise {
   flex-direction: column;

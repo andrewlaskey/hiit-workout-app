@@ -56,8 +56,8 @@
 <script>
 import { mapState, mapGetters, mapActions } from 'vuex'
 import formatTime from '~/plugins/utils/formatTime'
-import WorkoutTimer from '~/components/WorkoutTimer'
-import WorkoutExercise from '~/components/WorkoutExercise'
+import WorkoutTimer from '~/components/WorkoutTimer.vue'
+import WorkoutExercise from '~/components/WorkoutExercise.vue'
 
 export default {
   components: {
@@ -107,7 +107,7 @@ export default {
 </script>
 
 <style lang="scss">
-@import './../assets/styles/variables';
+@import '~/assets/styles/variables';
 
 .panel.is-link .panel-heading {
   background-color: $blue;

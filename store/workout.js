@@ -49,7 +49,7 @@ const selectRandomExercises = (exercises, total) => {
   }
 
   for (let i = 0; i < total; i++) {
-    let index = 0
+    let index
 
     do {
       index = Math.floor(Math.random() * exercises.length)
@@ -61,6 +61,8 @@ const selectRandomExercises = (exercises, total) => {
 
   return selected
 }
+
+export const namespaced = true
 
 export const state = () => ({
   type: 'timed',
@@ -281,7 +283,7 @@ export const actions = {
     dispatch('play')
   },
 
-  startWorkInterval({ state, commit, app }) {
+  startWorkInterval({ state, commit }) {
     if (state.type === 'timed') {
       commit('setState', 'work')
       commit('setTimer', state.workTimeSeconds)
@@ -360,7 +362,7 @@ export const actions = {
     }
   },
 
-  countup({ state, commit }) {
+  countup({ commit }) {
     commit('plusOneSecond')
   },
 

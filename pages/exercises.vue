@@ -45,7 +45,7 @@
 </template>
 
 <script>
-import exercisesAsyncData from '~/plugins/utils/exercisesAsyncData'
+import { mapState } from 'vuex'
 
 export default {
   data() {
@@ -53,30 +53,11 @@ export default {
       selectedTags: []
     }
   },
-  async asyncData({ app, store, payload }) {
-    let tags = []
-    const { exercises, workouts } = await exercisesAsyncData(
-      app,
-      store,
-      payload
-    )
-
-    if (Array.isArray(exercises)) {
-      tags = exercises.reduce((tags, exercise) => {
-        return [...new Set(tags.concat(exercise.tags))]
-      }, [])
-    }
-
-    store.commit('workout/setAllExercises', exercises)
-    store.commit('workouts/setWorkouts', workouts)
-
-    return {
-      exercises,
-      tags,
-      selectedTags: []
-    }
-  },
   computed: {
+    ...mapState('workout', { exercises: 'allExercises' }),
+    tags() {
+      return [...new Set(this.exercises.flatMap(({ tags }) => tags))]
+    },
     filteredExercises() {
       if (this.exercises) {
         if (this.selectedTags.length > 0) {
@@ -117,7 +98,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import './../assets/styles/variables';
+@import '~/assets/styles/variables';
 
 // .field.has-addons .button {
 
