@@ -30,41 +30,20 @@
   </div>
 </template>
 
+<script setup>
+definePageMeta({ layout: 'workout-layout' })
+</script>
+
 <script>
 import { mapState, mapGetters } from 'vuex'
 import formatTime from '~/plugins/utils/formatTime'
-import exercisesAsyncData from '~/plugins/utils/exercisesAsyncData'
-import WorkoutOptions from '~/components/WorkoutOptions'
-import WorkoutDisplay from '~/components/WorkoutDisplay'
+import WorkoutOptions from '~/components/WorkoutOptions.vue'
+import WorkoutDisplay from '~/components/WorkoutDisplay.vue'
 
 export default {
-  layout: 'workout-layout',
   components: {
     WorkoutOptions,
     WorkoutDisplay
-  },
-  async asyncData({ app, store, payload }) {
-    let tags = []
-    const { exercises, workouts } = await exercisesAsyncData(
-      app,
-      store,
-      payload
-    )
-
-    if (Array.isArray(exercises)) {
-      tags = exercises
-        .reduce((tags, exercise) => {
-          return [...new Set(tags.concat(exercise.tags))]
-        }, [])
-        .filter(tag => tag !== 'reps')
-    }
-
-    store.commit('workout/setAllExercises', exercises)
-    store.commit('workouts/setWorkouts', workouts)
-
-    return {
-      tags
-    }
   },
   data() {
     return {
@@ -72,8 +51,13 @@ export default {
     }
   },
   computed: {
-    ...mapState('workout', ['state', 'type']),
-    ...mapGetters('workout', ['totalDuration'])
+    ...mapState('workout', ['state', 'type', 'allExercises']),
+    ...mapGetters('workout', ['totalDuration']),
+    tags() {
+      const tags = this.allExercises.flatMap(({ tags }) => tags)
+
+      return [...new Set(tags)].filter(tag => tag !== 'reps')
+    }
   },
   methods: {
     formatTime
@@ -82,7 +66,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import './../assets/styles/variables';
+@import '~/assets/styles/variables';
 
 .workout {
   position: relative;

@@ -1,9 +1,10 @@
-import { mount } from '@vue/test-utils'
-import Logo from '@/components/Logo.vue'
+import { expect, test } from 'vitest'
+import { createApp } from 'vue'
+import Logo from '~/components/Logo.vue'
 
-describe('Logo', () => {
-  test('is a Vue instance', () => {
-    const wrapper = mount(Logo)
-    expect(wrapper.isVueInstance()).toBeTruthy()
-  })
+test('Logo renders', () => {
+  const root = document.createElement('div')
+  createApp(Logo).mount(root)
+
+  expect(root.querySelector('svg.NuxtLogo')).not.toBeNull()
 })

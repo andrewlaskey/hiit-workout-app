@@ -45,7 +45,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import './../assets/styles/variables';
+@import '~/assets/styles/variables';
 
 .navbar-burger.is-navbar-burger-active {
   @media screen and (max-width: 1023px) {

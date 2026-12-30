@@ -28,7 +28,7 @@
 <script>
 import { mapState, mapGetters, mapMutations, mapActions } from 'vuex'
 import formatTime from '~/plugins/utils/formatTime'
-import Icon from '~/components/Icon'
+import Icon from '~/components/Icon.vue'
 
 export default {
   components: {
@@ -47,7 +47,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import './../assets/styles/variables';
+@import '~/assets/styles/variables';
 
 .timer {
   display: flex;

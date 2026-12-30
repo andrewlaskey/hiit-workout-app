@@ -1,5 +1,7 @@
-const md = require('markdown-it')()
+import MarkdownIt from 'markdown-it'
 
-export default ({ app }, inject) => {
-  inject('md', (markdown) => md.render(markdown))
-}
+const md = new MarkdownIt()
+
+export default defineNuxtPlugin(() => ({
+  provide: { md: (markdown) => md.render(markdown) },
+}))

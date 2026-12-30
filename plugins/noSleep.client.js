@@ -1,5 +1,5 @@
 import NoSleep from 'nosleep.js'
 
-export default ({ app }, inject) => {
-  inject('noSleep', new NoSleep())
-}
+export default defineNuxtPlugin(() => ({
+  provide: { noSleep: new NoSleep() },
+}))

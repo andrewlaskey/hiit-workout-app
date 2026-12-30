@@ -45,24 +45,12 @@
 </template>
 
 <script>
-import { mapActions } from 'vuex'
+import { mapActions, mapState } from 'vuex'
 import formatTime from '~/plugins/utils/formatTime'
-import exercisesAsyncData from '~/plugins/utils/exercisesAsyncData'
 
 export default {
-  async asyncData({ app, store, payload }) {
-    const { exercises, workouts } = await exercisesAsyncData(
-      app,
-      store,
-      payload
-    )
-
-    store.commit('workout/setAllExercises', exercises)
-    store.commit('workouts/setWorkouts', workouts)
-
-    return {
-      workouts
-    }
+  computed: {
+    ...mapState('workouts', { workouts: 'list' })
   },
   methods: {
     ...mapActions('workout', ['presetWorkout']),
